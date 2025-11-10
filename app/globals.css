@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 font-sans antialiased;
+}
+
+a {
+  @apply text-brand-400 transition-colors;
+}
+
+a:hover {
+  @apply text-brand-200;
+}
+
+.section-title {
+  @apply text-sm font-semibold uppercase tracking-[0.3em] text-brand-300 mb-4;
+}
+
+.card {
+  @apply relative overflow-hidden rounded-3xl bg-slate-900/80 border border-slate-800 backdrop-blur;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at top right, rgba(76, 171, 255, 0.2), transparent 60%);
+  pointer-events: none;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-brand-200 via-white to-brand-400 bg-clip-text text-transparent;
+}
+
+.hero-spotlight {
+  background: radial-gradient(circle at 20% 20%, rgba(35, 143, 255, 0.4), transparent 55%),
+    radial-gradient(circle at 80% 10%, rgba(79, 182, 255, 0.35), transparent 60%),
+    linear-gradient(145deg, rgba(1, 48, 127, 0.35), rgba(1, 48, 127, 0));
+}
+
+.noise-bg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 30% 30%, rgba(148, 210, 255, 0.08), transparent 60%),
+    radial-gradient(circle at 70% 40%, rgba(79, 182, 255, 0.12), transparent 55%),
+    linear-gradient(120deg, rgba(4, 82, 180, 0.08), transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 1.75rem;
+  bottom: 0;
+  left: 1.25rem;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(79, 182, 255, 0.8), transparent);
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  top: 2rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #4fb6ff, #238fff);
+  box-shadow: 0 0 0 6px rgba(35, 143, 255, 0.25);
+}
+
+.blurred-shape {
+  position: absolute;
+  filter: blur(120px);
+  opacity: 0.35;
+  inset: auto;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: -30% -10% 40% -10%;
+  background: radial-gradient(circle, rgba(35, 143, 255, 0.22), transparent 70%);
+  filter: blur(90px);
+  z-index: 0;
+}
+
+.metric-card {
+  @apply card p-6 lg:p-8 transition-transform hover:-translate-y-1 hover:shadow-highlight;
+}
